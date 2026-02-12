@@ -1,0 +1,113 @@
+﻿@page
+@{
+    ViewData["Title"] = "Department";
+    Layout = "/Pages/App/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mx-auto max-w-5xl px-4 py-8">
+    
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Departments</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Define your organization's internal structure.</p>
+        </div>
+        <button onclick="openModal()" class="btn-primary">
+            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Add Department
+        </button>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                <thead class="bg-gray-50 dark:bg-gray-700/50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold tracking-wider text-gray-500 uppercase">Department Name</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold tracking-wider text-gray-500 uppercase">Code</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold tracking-wider text-gray-500 uppercase">Created At</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-bold tracking-wider text-gray-500 uppercase">Status</th>
+                        <th scope="col" class="px-6 py-3 text-right text-xs font-bold tracking-wider text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 bg-white dark:divide-gray-700 dark:bg-gray-800">
+                    <tr class="transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                        <td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900 dark:text-white">Human Resources</td>
+                        <td class="px-6 py-4 font-mono text-sm whitespace-nowrap text-gray-500">HR-001</td>
+                        <td class="px-6 py-4 text-sm whitespace-nowrap text-gray-500">Oct 24, 2023</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex rounded-full bg-emerald-100 px-2 py-1 text-xs leading-5 font-semibold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Active</span>
+                        </td>
+                        <td class="px-6 py-4 text-right text-sm font-medium whitespace-nowrap">
+                            <button class="mr-3 text-indigo-600 hover:text-indigo-900 dark:text-indigo-400">Edit</button>
+                            <button class="text-red-500 hover:text-red-700">Disable</button>
+                        </td>
+                    </tr>
+                    <tr class="transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                        <td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900 dark:text-white">Logistics & Operations</td>
+                        <td class="px-6 py-4 font-mono text-sm whitespace-nowrap text-gray-500">LOG-04</td>
+                        <td class="px-6 py-4 text-sm whitespace-nowrap text-gray-500">Nov 01, 2023</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex rounded-full bg-emerald-100 px-2 py-1 text-xs leading-5 font-semibold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Active</span>
+                        </td>
+                        <td class="px-6 py-4 text-right text-sm font-medium whitespace-nowrap">
+                            <button class="mr-3 text-indigo-600 hover:text-indigo-900 dark:text-indigo-400">Edit</button>
+                            <button class="text-red-500 hover:text-red-700">Disable</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="flex items-center justify-between border-t border-gray-200 bg-gray-50 px-6 py-3 dark:border-gray-700 dark:bg-gray-800">
+            <span class="text-xs text-gray-500">Showing 2 of 2 departments</span>
+            <div class="flex gap-2">
+                <button class="rounded border px-3 py-1 text-xs hover:bg-white dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Previous</button>
+                <button class="rounded border px-3 py-1 text-xs hover:bg-white dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="deptModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex min-h-screen items-end justify-center px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="bg-opacity-75 fixed inset-0 bg-gray-900 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        <span class="hidden sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">&#8203;</span>
+        
+        <div class="inline-block w-full transform overflow-hidden rounded-xl border border-gray-200 bg-white text-left align-bottom shadow-xl transition-all sm:my-8 sm:max-w-lg sm:align-middle dark:border-gray-700 dark:bg-gray-800">
+            <div class="px-6 py-6">
+                <h3 class="mb-1 text-lg leading-6 font-bold text-gray-900 dark:text-white">Department Details</h3>
+                <p class="mb-6 text-xs text-gray-500">Create or modify a department unit.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">Department Name <span class="text-red-500">*</span></label>
+                        <input type="text" placeholder="e.g. Finance" class="input-field">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">Department Code</label>
+                        <input type="text" placeholder="e.g. FIN-01" class="input-field font-mono">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">Status</label>
+                        <select class="input-field">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-row-reverse gap-3 bg-gray-50 px-6 py-4 dark:bg-gray-700/50">
+                <button type="button" class="btn-primary">Save Department</button>
+                <button type="button" onclick="closeModal()" class="inline-flex justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openModal() { document.getElementById('deptModal').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('deptModal').classList.add('hidden'); }
+    </script>
+}

@@ -1,0 +1,427 @@
+﻿@page
+@{
+    ViewData["Title"] = "Organization Settings";
+    Layout = "/Pages/App/Shared/_LayoutAdmin.cshtml";
+
+    // Dummy Data
+    var orgName = "Acme Corp Logistics";
+}
+
+<div class="mx-auto max-w-6xl px-4 py-6">
+
+    <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Organization Settings</h1>
+            <p class="text-base text-gray-500 dark:text-gray-400">Manage profile, policies, and locations.</p>
+        </div>
+
+        <div class="block w-full sm:hidden">
+            <label for="mobile-nav" class="sr-only">Navigate</label>
+            <div class="relative">
+                <select id="mobile-nav" onchange="switchTab(this.value)" class="block w-full rounded-md border-gray-300 py-2 pr-10 pl-3 text-base focus:border-emerald-500 focus:ring-emerald-500 focus:outline-none sm:text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+                    <option value="tab-profile">Profile & Branding</option>
+                    <option value="tab-attendance">Attendance Rules</option>
+                    <option value="tab-locations">Locations & Map</option>
+                    <option value="tab-shifts">Shift Rules</option>
+                    <option value="tab-leave">Leave Rules</option>
+                    <option value="tab-pay">Pay Rules</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex min-h-[700px] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm sm:flex-row dark:border-gray-700 dark:bg-gray-800">
+
+        <aside class="hidden w-64 flex-shrink-0 border-r border-gray-200 bg-gray-50/50 sm:block dark:border-gray-700 dark:bg-gray-900/30">
+            <nav class="space-y-1 p-4">
+                <button onclick="switchTab('tab-profile')" id="nav-profile" class="nav-item active flex w-full items-center rounded-lg bg-emerald-50 px-3 py-3 text-sm font-medium text-emerald-700 transition-colors dark:bg-emerald-900/20 dark:text-emerald-400">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    Profile
+                </button>
+
+                <button onclick="switchTab('tab-attendance')" id="nav-attendance" class="nav-item flex w-full items-center rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Attendance
+                </button>
+
+                <button onclick="switchTab('tab-locations')" id="nav-locations" class="nav-item flex w-full items-center rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Locations
+                </button>
+
+                <button onclick="switchTab('tab-shifts')" id="nav-shifts" class="nav-item flex w-full items-center rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Shifts
+                </button>
+
+                <button onclick="switchTab('tab-leave')" id="nav-leave" class="nav-item flex w-full items-center rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Leave
+                </button>
+
+                <button onclick="switchTab('tab-pay')" id="nav-pay" class="nav-item flex w-full items-center rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white">
+                    <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Pay
+                </button>
+            </nav>
+        </aside>
+
+        <main class="max-h-[900px] flex-1 overflow-y-auto bg-white dark:bg-gray-800">
+
+            <div id="tab-profile" class="tab-content p-8">
+                <h2 class="mb-6 border-b border-gray-100 pb-2 text-xl font-bold text-gray-900 dark:border-gray-700 dark:text-white">Profile & Branding</h2>
+                <div class="flex flex-col gap-6 md:flex-row">
+                    <div class="flex w-full flex-shrink-0 flex-col items-center md:w-48">
+                        <div class="mb-3 flex h-36 w-36 items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-gray-400 dark:border-gray-600 dark:bg-gray-700">
+                            <span class="text-sm">Logo Preview</span>
+                        </div>
+                        <button class="text-sm font-medium text-emerald-600 hover:underline">Upload Logo</button>
+                    </div>
+                    <div class="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="col-span-2">
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Company Name</label>
+                            <input type="text" value="@orgName" class="input-field">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Address</label>
+                            <input type="text" class="input-field">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Contact Email</label>
+                            <input type="email" class="input-field">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Timezone</label>
+                            <select class="input-field">
+                                <option>Asia/Manila</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2 pt-6 text-right">
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-attendance" class="tab-content hidden p-8">
+                <h2 class="mb-6 border-b border-gray-100 pb-2 text-xl font-bold text-gray-900 dark:border-gray-700 dark:text-white">Attendance Configuration</h2>
+
+                <div class="space-y-8">
+                    <div>
+                        <label class="mb-4 block text-sm font-bold text-gray-700 dark:text-gray-300">Capture Method</label>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <label class="radio-card">
+                                <input type="radio" name="att_mode" class="peer sr-only">
+                                <div class="cursor-pointer rounded-lg border p-4 transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-900/20">
+                                    <span class="block text-base font-semibold text-gray-900 dark:text-white">QR Code</span>
+                                    <span class="text-sm text-gray-500">Kiosk Mode</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="att_mode" class="peer sr-only">
+                                <div class="cursor-pointer rounded-lg border p-4 transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-900/20">
+                                    <span class="block text-base font-semibold text-gray-900 dark:text-white">Biometric</span>
+                                    <span class="text-sm text-gray-500">Mobile Face/Finger</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="att_mode" checked class="peer sr-only">
+                                <div class="cursor-pointer rounded-lg border p-4 transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-900/20">
+                                    <span class="block text-base font-semibold text-gray-900 dark:text-white">Hybrid</span>
+                                    <span class="text-sm text-gray-500">Geo + Bio</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="flex items-center justify-between rounded-lg bg-gray-50 p-6 dark:bg-gray-700/50">
+                            <div>
+                                <span class="text-base font-medium text-gray-900 dark:text-white">Manual Entry</span>
+                                <p class="text-sm text-gray-500">Allow typing time logs.</p>
+                            </div>
+                            <input type="checkbox" class="toggle-checkbox">
+                        </div>
+                        <div class="flex items-center justify-between rounded-lg bg-gray-50 p-6 dark:bg-gray-700/50">
+                            <div>
+                                <span class="text-base font-medium text-gray-900 dark:text-white">Selfie Required</span>
+                                <p class="text-sm text-gray-500">Photo proof on clock-in.</p>
+                            </div>
+                            <input type="checkbox" checked class="toggle-checkbox">
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <button class="btn-primary">Update Rules</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-locations" class="tab-content flex hidden h-full flex-col">
+                <div class="flex items-center justify-between border-b border-gray-100 p-8 pb-2 dark:border-gray-700">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Locations</h2>
+                    <span class="text-sm text-gray-500">Click map to set coordinates</span>
+                </div>
+
+                <div class="flex h-[700px] flex-1 flex-col lg:flex-row">
+
+                    <div class="flex w-full flex-col border-b border-gray-200 lg:w-1/3 lg:border-r lg:border-b-0 dark:border-gray-700">
+
+                        <div class="flex-1 space-y-4 overflow-y-auto bg-gray-50 p-6 dark:bg-gray-900/20">
+                            <div class="mb-4 text-sm font-bold text-gray-400 uppercase">Active Sites</div>
+                            <div class="group cursor-pointer rounded-lg border border-gray-200 bg-white p-4 shadow-sm hover:border-emerald-500 dark:border-gray-700 dark:bg-gray-800">
+                                <div class="flex items-start justify-between">
+                                    <span class="text-base font-bold text-gray-900 dark:text-white">Main HQ</span>
+                                    <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Active</span>
+                                </div>
+                                <div class="mt-1 text-sm text-gray-500">14.5995, 120.9842</div>
+                            </div>
+                            <div class="group cursor-pointer rounded-lg border border-gray-200 bg-white p-4 shadow-sm hover:border-emerald-500 dark:border-gray-700 dark:bg-gray-800">
+                                <div class="flex items-start justify-between">
+                                    <span class="text-base font-bold text-gray-900 dark:text-white">Warehouse A</span>
+                                    <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Active</span>
+                                </div>
+                                <div class="mt-1 text-sm text-gray-500">14.6000, 121.0000</div>
+                            </div>
+                        </div>
+
+                        <div class="z-10 border-t border-gray-200 bg-white p-6 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] dark:border-gray-700 dark:bg-gray-800">
+                            <h3 class="mb-4 text-base font-bold text-gray-900 dark:text-white">Add / Edit Site</h3>
+                            <div class="space-y-4">
+                                <input type="text" placeholder="Location Name" class="input-field">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="text" id="input-lat" placeholder="Latitude" class="input-field text-sm">
+                                    <input type="text" id="input-lng" placeholder="Longitude" class="input-field text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="number" placeholder="Radius (m)" value="50" class="input-field text-sm">
+                                    <button class="btn-primary w-full justify-center text-center">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex-1 bg-gray-100 dark:bg-gray-900">
+                        <div class="absolute inset-0 flex items-center justify-center overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#444 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                            <div class="pointer-events-none z-10 text-center">
+                                <svg class="mx-auto mb-2 h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0121 18.382V7.618a1 1 0 00-.553-.894L15 7m0 13V7m0 0L9 17"></path></svg>
+                                <span class="block text-base font-medium text-gray-500">Interactive Map Load Here</span>
+                            </div>
+
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+                                <div class="h-5 w-5 animate-bounce rounded-full border-2 border-white bg-emerald-500 shadow-lg"></div>
+                            </div>
+
+                            <button onclick="simulateMapClick()" class="absolute right-4 bottom-4 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-md hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200">
+                                <span class="flex items-center">
+                                    <svg class="mr-2 h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    Set Current Pin
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-shifts" class="tab-content hidden p-8">
+                <h2 class="mb-6 border-b border-gray-100 pb-2 text-xl font-bold text-gray-900 dark:border-gray-700 dark:text-white">Shift Configuration</h2>
+                <div class="max-w-lg space-y-8">
+                    <div>
+                        <label class="mb-3 block text-sm font-medium text-gray-500">Work Days</label>
+                        <div class="flex gap-3">
+                            <button class="h-10 w-10 rounded-lg bg-emerald-500 text-sm font-bold text-white shadow-sm">M</button>
+                            <button class="h-10 w-10 rounded-lg bg-emerald-500 text-sm font-bold text-white shadow-sm">T</button>
+                            <button class="h-10 w-10 rounded-lg bg-emerald-500 text-sm font-bold text-white shadow-sm">W</button>
+                            <button class="h-10 w-10 rounded-lg bg-emerald-500 text-sm font-bold text-white shadow-sm">T</button>
+                            <button class="h-10 w-10 rounded-lg bg-emerald-500 text-sm font-bold text-white shadow-sm">F</button>
+                            <button class="h-10 w-10 rounded-lg border border-gray-200 bg-white text-sm font-bold text-gray-400">S</button>
+                            <button class="h-10 w-10 rounded-lg border border-gray-200 bg-white text-sm font-bold text-gray-400">S</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Start Time</label>
+                            <input type="time" value="09:00" class="input-field">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">End Time</label>
+                            <input type="time" value="18:00" class="input-field">
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button class="btn-primary">Save Shifts</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-leave" class="tab-content hidden p-8">
+                <h2 class="mb-6 border-b border-gray-100 pb-2 text-xl font-bold text-gray-900 dark:border-gray-700 dark:text-white">Leave Policies</h2>
+
+                <div class="space-y-8">
+                    <div class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
+                        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                            <thead class="bg-gray-50 dark:bg-gray-700/50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Type</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Allowance</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Carry Over?</th>
+                                    <th class="px-6 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 bg-white dark:divide-gray-700 dark:bg-gray-800">
+                                <tr>
+                                    <td class="px-6 py-4 text-base font-medium text-gray-900 dark:text-white">Sick Leave</td>
+                                    <td class="px-6 py-4 text-base text-gray-500">15 Days / Year</td>
+                                    <td class="px-6 py-4 text-base text-gray-500">No</td>
+                                    <td class="cursor-pointer px-6 py-4 text-right text-sm text-emerald-600">Edit</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-base font-medium text-gray-900 dark:text-white">Vacation Leave</td>
+                                    <td class="px-6 py-4 text-base text-gray-500">12 Days / Year</td>
+                                    <td class="px-6 py-4 text-base text-gray-500">Max 5</td>
+                                    <td class="cursor-pointer px-6 py-4 text-right text-sm text-emerald-600">Edit</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="bg-gray-50 px-6 py-3 text-center dark:bg-gray-700/30">
+                            <button class="text-sm font-bold text-emerald-600 hover:text-emerald-700">+ Add Leave Type</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Accrual Frequency</label>
+                            <select class="input-field">
+                                <option>Annual (Lump Sum)</option>
+                                <option>Monthly (Pro-rated)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Fiscal Year Start</label>
+                            <select class="input-field">
+                                <option>January 1st</option>
+                                <option>Employee Hire Date</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-pay" class="tab-content hidden p-8">
+                <h2 class="mb-6 border-b border-gray-100 pb-2 text-xl font-bold text-gray-900 dark:border-gray-700 dark:text-white">Payroll Configuration</h2>
+
+                <div class="max-w-xl space-y-8">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Currency</label>
+                            <select class="input-field">
+                                <option>PHP (₱)</option>
+                                <option>USD ($)</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="mb-2 block text-sm font-medium text-gray-500">Pay Period</label>
+                            <select class="input-field">
+                                <option>Semi-Monthly (15th/30th)</option>
+                                <option>Monthly</option>
+                                <option>Weekly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-6 dark:border-gray-700">
+                        <h3 class="mb-4 text-base font-bold text-gray-900 dark:text-white">Overtime Rules</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base text-gray-600 dark:text-gray-400">Regular OT Rate</span>
+                                <div class="flex w-28 items-center">
+                                    <input type="number" value="125" class="input-field pr-8 text-right">
+                                    <span class="absolute right-3 text-sm text-gray-400">%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-base text-gray-600 dark:text-gray-400">Rest Day OT Rate</span>
+                                <div class="flex w-28 items-center">
+                                    <input type="number" value="130" class="input-field pr-8 text-right">
+                                    <span class="absolute right-3 text-sm text-gray-400">%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-base text-gray-600 dark:text-gray-400">Night Diff (10PM-6AM)</span>
+                                <div class="flex w-28 items-center">
+                                    <input type="number" value="10" class="input-field pr-8 text-right">
+                                    <span class="absolute right-3 text-sm text-gray-400">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 text-right">
+                        <button class="btn-primary">Save Payroll Config</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<style>
+    /* UTILITY CLASSES FOR REUSABILITY */
+    .input-field {
+        @@apply block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm py-3 px-4;
+    }
+
+    .btn-primary {
+        @@apply inline-flex justify-center rounded-md border border-transparent bg-emerald-500 py-3 px-6 text-sm font-medium text-white shadow-sm hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all active:scale-95;
+    }
+
+    .toggle-checkbox {
+        @@apply h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 dark:bg-gray-700 dark:border-gray-600 dark:ring-offset-gray-800;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            // Show selected content
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // --- Update Desktop Sidebar ---
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/20', 'dark:text-emerald-400', 'active');
+                btn.classList.add('text-gray-600', 'hover:bg-white', 'dark:text-gray-400');
+            });
+
+            const navId = 'nav-' + tabId.replace('tab-', '');
+            const activeBtn = document.getElementById(navId);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/20', 'dark:text-emerald-400', 'active');
+                activeBtn.classList.remove('text-gray-600', 'hover:bg-white', 'dark:text-gray-400');
+            }
+
+            // --- Update Mobile Dropdown ---
+            const mobileSelect = document.getElementById('mobile-nav');
+            if(mobileSelect.value !== tabId) {
+                mobileSelect.value = tabId;
+            }
+        }
+
+        // Mock function to simulate clicking the map to get coordinates
+        function simulateMapClick() {
+            // Generate random nearby coord variations
+            const lat = (14.5995 + (Math.random() * 0.001)).toFixed(6);
+            const lng = (120.9842 + (Math.random() * 0.001)).toFixed(6);
+
+            document.getElementById('input-lat').value = lat;
+            document.getElementById('input-lng').value = lng;
+
+            alert("Map clicked! Coordinates set to: " + lat + ", " + lng);
+        }
+    </script>
+}

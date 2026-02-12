@@ -1,0 +1,631 @@
+﻿@page
+@model Subchron.Web.Pages.Auth.SignupDetailsModel
+@{
+    ViewData["Title"] = "Account Details";
+    Layout = "_LayoutLogin";
+}
+
+<div class="w-full max-w-md">
+
+    <!-- Logo -->
+    <div class="flex justify-center">
+        <a asp-page="/Index" class="inline-block">
+            <img src="~/images/logo/logo.png" alt="Subchron" class="h-12 w-auto object-contain" />
+        </a>
+    </div>
+
+    <!-- Title -->
+    <h1 class="mt-8 text-center text-2xl font-bold text-slate-900 dark:text-white">
+        Account Details
+    </h1>
+
+    <!-- Card -->
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-lg ring-1 ring-slate-200
+                dark:border-slate-700 dark:bg-slate-800 dark:ring-slate-700">
+
+        <!-- Google identity banner (enhanced, no user icon) -->
+        <div id="googleBanner"
+             class="mb-6 hidden rounded-xl border border-slate-200 bg-slate-50 p-4
+            dark:border-slate-700 dark:bg-slate-900">
+
+            <div class="flex items-start gap-3">
+                <!-- Google logo -->
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                    </svg>
+                </div>
+
+                <div class="min-w-0">
+                    <!-- Title -->
+                    <div class="text-sm font-semibold text-slate-900 dark:text-white">
+                        Connected with Google
+                    </div>
+
+                    <!-- Email line (strong emphasis on the email) -->
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        Signed in as
+                        <span id="googleEmail" class="font-semibold text-slate-900 dark:text-white"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <p class="mt-0 mb-4 text-center text-sm text-slate-600 dark:text-slate-300">
+            Step <span id="stepText" class="font-semibold text-subgreen-600 dark:text-subgreen-400">1</span>
+            of <span id="totalStepsText" class="font-semibold text-slate-900 dark:text-white">3</span>
+        </p>
+
+        <!-- Step header -->
+        <div class="space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                    <p id="stepTitle" class="text-base font-semibold text-slate-900 dark:text-white">
+                        Organization
+                    </p>
+                    <p id="stepSubtitle" class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        Create your workspace identity.
+                    </p>
+                </div>
+
+                <!-- step indicator (dots) -->
+                <div class="flex flex-none items-center gap-2 pt-1">
+                    <span id="dot1" class="h-2.5 w-2.5 rounded-full bg-subgreen-500"></span>
+                    <span id="dot2" class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                    <span id="dot3" class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-900">
+                <div id="progressBar"
+                     class="h-full rounded-full bg-gradient-to-r from-subgreen-500 to-subgreen-600 transition-all duration-500 ease-in-out"
+                     style="width: 25%;"></div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form class="mt-8 space-y-8">
+
+            <!-- STEP 1: Organization -->
+            <section id="step1" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Organization Name <span style="color:#f01e2c;">*</span>
+                    </label>
+                    <input id="orgName" type="text" placeholder="e.g., Sentro Solutions Inc."
+                           class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                                  transition outline-none placeholder:text-slate-400
+                                  focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                                  dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                                  dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        This shows on reports and your workspace header.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Organization Code <span style="color:#f01e2c;">*</span>
+                    </label>
+                    <input id="orgCode" type="text" placeholder="e.g., SENTRO-001"
+                           class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                                  transition outline-none placeholder:text-slate-400
+                                  focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                                  dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                                  dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        Used for invites and internal references.
+                    </p>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button id="btnNextStep1" type="button" style="cursor:pointer;"
+                            class="rounded-lg bg-subgreen-500 px-6 py-2.5
+                                   text-sm font-semibold text-white shadow-md transition-all duration-200
+                                   hover:scale-105 hover:bg-subgreen-600">
+                        Next
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: Admin Profile -->
+            <section id="step2" class="hidden space-y-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                            First Name <span style="color:#f01e2c;">*</span>
+                        </label>
+                        <input id="adminFirstName" type="text" placeholder="Ivan"
+                               class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                                      transition outline-none placeholder:text-slate-400
+                                      focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                                      dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                                      dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                            Last Name <span style="color:#f01e2c;">*</span>
+                        </label>
+                        <input id="adminLastName" type="text" placeholder="Dumadapat"
+                               class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                                      transition outline-none placeholder:text-slate-400
+                                      focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                                      dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                                      dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                    </div>
+                </div>
+
+                <div class="w-full">
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Middle Name (Optional)
+                    </label>
+                    <input id="adminMiddleName" type="text" placeholder="Optional"
+                           class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                                  transition outline-none placeholder:text-slate-400
+                                  focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                                  dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                                  dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        This creates your first employee record (Admin).
+                    </p>
+                </div>
+
+                <!-- Google-mode readonly email preview -->
+                <div id="googleEmailReadonlyWrap" class="hidden">
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Admin Email (from Google)
+                    </label>
+                    <input id="googleEmailReadonly" type="text" readonly
+                           class="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none
+                                  dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" />
+                </div>
+            </section>
+
+            <!-- STEP 3: Login Credentials (EMAIL SIGNUP ONLY) -->
+            <section id="step3" class="hidden space-y-5">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Email <span style="color:#f01e2c;">*</span>
+                    </label>
+                    <input id="emailCred" type="email" placeholder="you@company.com" required
+                           class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm
+                      transition outline-none placeholder:text-slate-400
+                      focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                      dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                      dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400" />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="passwordInput" class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Password <span style="color:#f01e2c;">*</span>
+                    </label>
+
+                    <div class="relative">
+                        <input id="passwordInput" type="password" placeholder="••••••••"
+                               autocomplete="new-password"
+                               data-lpignore="true"
+                               required
+                               oninput="suUpdatePwHints()"
+                               onfocus="suMaybeShowPwChecklist()"
+                               class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pe-12 text-sm text-slate-900 shadow-sm
+                          transition outline-none placeholder:text-slate-400
+                          focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500/30
+                          dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                          dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400/30" />
+
+                        <button type="button"
+                                onclick="togglePassword('passwordInput','eyePw','eyeSlashPw')"
+                                style="position:absolute; right:12px; top:50%; transform: translateY(-30%); z-index: 20; display:flex; align-items:center; justify-content:center;"
+                                class="cursor-pointer text-slate-400 hover:text-slate-600 focus:outline-none dark:text-slate-500 dark:hover:text-slate-300">
+                            <svg id="eyePw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <svg id="eyeSlashPw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- CHECKLIST (hidden until user types) -->
+                    <div id="suPwChecklist"
+                         class="mt-3 hidden rounded-lg border border-slate-200 bg-slate-50 p-4
+                    dark:border-slate-700 dark:bg-slate-900">
+                        <div class="flex items-center justify-between">
+                            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Password requirements
+                            </div>
+                            <button type="button"
+                                    class="text-xs font-medium text-slate-600 hover:text-slate-900
+                               dark:text-slate-300 dark:hover:text-white"
+                                    onclick="suHidePwChecklist()">
+                                Hide
+                            </button>
+                        </div>
+
+                        <ul class="mt-3 space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <span class="flex h-5 w-5 items-center justify-center" id="suHintLenIcon"></span>
+                                <span id="suHintLenText">At least 12 characters</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="flex h-5 w-5 items-center justify-center" id="suHintUpperIcon"></span>
+                                <span id="suHintUpperText">One uppercase letter</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="flex h-5 w-5 items-center justify-center" id="suHintLowerIcon"></span>
+                                <span id="suHintLowerText">One lowercase letter</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="flex h-5 w-5 items-center justify-center" id="suHintNumIcon"></span>
+                                <span id="suHintNumText">One number</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="flex h-5 w-5 items-center justify-center" id="suHintSymIcon"></span>
+                                <span id="suHintSymText">One symbol</span>
+                            </li>
+                        </ul>
+
+                        <!-- General submit error (kept in checklist area) -->
+                        <div id="suPwError"
+                             class="mt-4 hidden rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700
+                        dark:border-red-700 dark:bg-slate-900 dark:text-red-300">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirm password -->
+                <div>
+                    <label for="confirmPasswordInput" class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Confirm Password <span style="color:#f01e2c;">*</span>
+                    </label>
+
+                    <div class="relative">
+                        <input id="confirmPasswordInput" type="password" placeholder="••••••••"
+                               autocomplete="new-password"
+                               data-lpignore="true"
+                               required
+                               oninput="suUpdatePwHints()"
+                               class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pe-12 text-sm text-slate-900 shadow-sm
+                          transition outline-none placeholder:text-slate-400
+                          focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500/30
+                          dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-subgreen-400
+                          dark:placeholder:text-slate-500 dark:focus:ring-subgreen-400/30" />
+
+                        <button type="button"
+                                onclick="togglePassword('confirmPasswordInput','eyeConfirmPw','eyeSlashConfirmPw')"
+                                style="position:absolute; right:12px; top:50%; transform: translateY(-30%); z-index: 20; display:flex; align-items:center; justify-content:center;"
+                                class="cursor-pointer text-slate-400 hover:text-slate-600 focus:outline-none dark:text-slate-500 dark:hover:text-slate-300">
+                            <svg id="eyeConfirmPw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <svg id="eyeSlashConfirmPw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Mismatch message ONLY here -->
+                    <p id="suPwMismatch"
+                       class="mt-2 hidden text-xs" style="color:#f87171;">
+                        Passwords do not match.
+                    </p>
+                </div>
+
+
+                <!-- ReCaptcha -->
+                <div id="recaptchaWrapper" class="mt-4 mb-2 hidden">
+                    <div id="recaptcha-container"></div>
+                </div>
+
+                <p class="text-xs text-subgreen-600 dark:text-subgreen-400">
+                    Trial starts after setup — no credit card required.
+                </p>
+            </section>
+
+
+            <!-- Actions -->
+            <div class="space-y-4 pt-4">
+                <div id="actionsRow23" class="flex hidden items-center justify-between">
+                    <button id="btnBack" type="button" style="cursor:pointer;"
+                            class="rounded-lg border border-slate-300 bg-white px-6 py-2.5
+                                   text-sm font-semibold text-slate-700 transition-all duration-200
+                                   hover:scale-105 hover:bg-slate-50
+                                   focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 focus:outline-none
+                                   dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800
+                                   dark:focus:ring-slate-600 dark:focus:ring-offset-slate-900">
+                        Back
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <button id="btnNext" type="button" style="cursor:pointer;"
+                                class="rounded-lg bg-subgreen-500 px-6 py-2.5
+                                   text-sm font-semibold text-white shadow-md transition-all duration-200
+                                   hover:scale-105 hover:bg-subgreen-600">
+                            Next
+                        </button>
+
+                        <button id="btnContinue" type="button"
+                                class="rounded-lg bg-subgreen-500 px-6 py-2.5
+                                   text-sm font-semibold text-white shadow-md transition-all duration-200
+                                   hover:scale-105 hover:bg-subgreen-600"
+                                style="cursor:pointer;">
+                            Continue
+                        </button>
+
+                        <div id="signupError"
+                             class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+                    You can edit these details later in Settings.
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
+}
+<script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const provider = (params.get("provider") || "email").toLowerCase();
+      const isGoogleSignup = provider === "google";
+      const inboundEmail = (params.get("email") || "").trim();
+      const externalId = (params.get("externalId") || "").trim();
+      const externalName = (params.get("name") || "").trim();
+
+      const apiBaseUrl = '@Model.ApiBaseUrl';
+      const recaptchaSiteKey = '@Model.RecaptchaSiteKey';
+
+      let step = 1;
+      const totalSteps = isGoogleSignup ? 2 : 3;
+
+      const stepText = document.getElementById('stepText');
+      const totalStepsText = document.getElementById('totalStepsText');
+      const progressBar = document.getElementById('progressBar');
+      const stepTitle = document.getElementById('stepTitle');
+      const stepSubtitle = document.getElementById('stepSubtitle');
+
+      const dot1 = document.getElementById('dot1');
+      const dot2 = document.getElementById('dot2');
+      const dot3 = document.getElementById('dot3');
+
+      const s1 = document.getElementById('step1');
+      const s2 = document.getElementById('step2');
+      const s3 = document.getElementById('step3');
+
+      const btnNextStep1 = document.getElementById('btnNextStep1');
+      const actionsRow23 = document.getElementById('actionsRow23');
+      const btnBack = document.getElementById('btnBack');
+      const btnNext = document.getElementById('btnNext');
+      const btnContinue = document.getElementById('btnContinue');
+
+      const googleBanner = document.getElementById('googleBanner');
+      const googleEmail = document.getElementById('googleEmail');
+      const googleEmailReadonlyWrap = document.getElementById('googleEmailReadonlyWrap');
+      const googleEmailReadonly = document.getElementById('googleEmailReadonly');
+
+      const emailCred = document.getElementById('emailCred');
+
+      // reCAPTCHA (explicit render)
+      let recaptchaRendered = false;
+      let recaptchaWidgetId = null;
+
+      function renderRecaptchaIfNeeded() {
+        if (isGoogleSignup) return;
+        const wrapper = document.getElementById('recaptchaWrapper');
+        if (!wrapper) return;
+        wrapper.classList.remove('hidden');
+
+        if (!recaptchaRendered && typeof grecaptcha !== 'undefined' && grecaptcha.render) {
+          recaptchaWidgetId = grecaptcha.render('recaptcha-container', { sitekey: recaptchaSiteKey });
+          recaptchaRendered = true;
+        }
+      }
+
+      window.onRecaptchaLoad = function () {
+        if (!isGoogleSignup && step === 3) renderRecaptchaIfNeeded();
+      };
+
+      function showSignupError(msg) {
+        const el = document.getElementById('signupError');
+        if (!el) return;
+        el.textContent = msg || 'Something went wrong.';
+        el.classList.remove('hidden');
+      }
+
+      function clearSignupError() {
+        const el = document.getElementById('signupError');
+        if (!el) return;
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+
+      if (totalStepsText) totalStepsText.textContent = String(totalSteps);
+      if (emailCred) emailCred.value = inboundEmail || "";
+
+      if (isGoogleSignup) {
+        if (googleBanner) googleBanner.classList.remove('hidden');
+        if (googleEmail) googleEmail.textContent = inboundEmail || "demo.user@gmail.com";
+
+        if (googleEmailReadonlyWrap) googleEmailReadonlyWrap.classList.remove('hidden');
+        if (googleEmailReadonly) googleEmailReadonly.value = inboundEmail || "demo.user@gmail.com";
+
+        if (s3) s3.classList.add('hidden');
+        if (dot3) dot3.classList.add('hidden');
+      }
+
+      function setDotActive(dot) {
+        if (!dot) return;
+        dot.className = "h-2.5 w-2.5 rounded-full bg-subgreen-500";
+      }
+      function setDotInactive(dot) {
+        if (!dot) return;
+        dot.className = "h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600";
+      }
+      function setProgress(percent) {
+        if (!progressBar) return;
+        progressBar.style.width = percent + "%";
+      }
+
+      function render() {
+        if (s1) s1.classList.toggle('hidden', step !== 1);
+        if (s2) s2.classList.toggle('hidden', step !== 2);
+        if (!isGoogleSignup && s3) s3.classList.toggle('hidden', step !== 3);
+
+        if (stepText) stepText.textContent = String(step);
+
+        if (isGoogleSignup) {
+          if (step === 1) setProgress(50);
+          if (step === 2) setProgress(100);
+        } else {
+          if (step === 1) setProgress(25);
+          if (step === 2) setProgress(50);
+          if (step === 3) setProgress(100);
+        }
+
+        if (stepTitle && stepSubtitle) {
+          if (step === 1) {
+            stepTitle.textContent = "Organization";
+            stepSubtitle.textContent = "Create your workspace identity.";
+          } else if (step === 2) {
+            stepTitle.textContent = "Admin Profile";
+            stepSubtitle.textContent = "Set up the first admin employee.";
+          } else {
+            stepTitle.textContent = "Login Credentials";
+            stepSubtitle.textContent = "Create the admin login details.";
+          }
+        }
+
+        step === 1 ? setDotActive(dot1) : setDotInactive(dot1);
+        step === 2 ? setDotActive(dot2) : setDotInactive(dot2);
+        if (!isGoogleSignup) step === 3 ? setDotActive(dot3) : setDotInactive(dot3);
+
+        if (btnNextStep1) btnNextStep1.classList.toggle('hidden', step !== 1);
+        if (actionsRow23) actionsRow23.classList.toggle('hidden', step === 1);
+
+        if (isGoogleSignup) {
+          if (btnNext) btnNext.classList.add('hidden');
+          if (btnContinue) btnContinue.classList.toggle('hidden', step !== 2);
+        } else {
+          if (btnNext) btnNext.classList.toggle('hidden', step === 3);
+          if (btnContinue) btnContinue.classList.toggle('hidden', step !== 3);
+        }
+
+        if (!isGoogleSignup && step === 3) {
+          renderRecaptchaIfNeeded();
+        }
+      }
+
+      if (btnNextStep1) {
+        btnNextStep1.addEventListener('click', function () {
+          step = 2;
+          render();
+        });
+      }
+
+      if (btnNext) {
+        btnNext.addEventListener('click', function () {
+          if (isGoogleSignup) return;
+          if (step < 3) step++;
+          render();
+        });
+      }
+
+      if (btnBack) {
+        btnBack.addEventListener('click', function () {
+          if (step > 1) step--;
+          render();
+        });
+      }
+
+      async function submitSignup() {
+        clearSignupError();
+
+        const orgName = (document.getElementById('orgName')?.value || '').trim();
+        const orgCode = (document.getElementById('orgCode')?.value || '').trim();
+
+        const first = (document.getElementById('adminFirstName')?.value || '').trim();
+        const last = (document.getElementById('adminLastName')?.value || '').trim();
+        const middle = (document.getElementById('adminMiddleName')?.value || '').trim();
+        const adminName = [first, middle, last].filter(Boolean).join(' ').trim();
+
+        const adminEmail = isGoogleSignup ? inboundEmail : (document.getElementById('emailCred')?.value || '').trim();
+        const password = isGoogleSignup ? "" : (document.getElementById('passwordInput')?.value || '');
+
+        if (!orgName || !orgCode) return showSignupError("Organization name and code are required.");
+        if (!adminName) return showSignupError("Admin name is required.");
+        if (!adminEmail) return showSignupError("Admin email is required.");
+
+        if (!isGoogleSignup && !suValidatePasswordForContinue()) {
+          return showSignupError("Please meet all password requirements.");
+        }
+
+        let recaptchaToken = "";
+        if (!isGoogleSignup) {
+          renderRecaptchaIfNeeded();
+          recaptchaToken = grecaptcha.getResponse(recaptchaWidgetId);
+          if (!recaptchaToken) return showSignupError("Please complete the CAPTCHA.");
+        }
+
+        const payload = {
+          orgName,
+          orgCode,
+          planId: 1,
+          attendanceMode: "QR",
+          billingCycle: "Monthly",
+          adminName,
+          adminEmail,
+          password,
+          recaptchaToken,
+          externalProvider: isGoogleSignup ? "Google" : null,
+          externalId: isGoogleSignup ? externalId : null
+        };
+
+        const res = await fetch(`${apiBaseUrl}/api/auth/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (!isGoogleSignup && typeof grecaptcha !== 'undefined') grecaptcha.reset();
+          return showSignupError(data.message || 'Signup failed.');
+        }
+
+        const loginRes = await fetch('/Auth/CompleteLogin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: data.userId, orgId: data.orgId, role: data.role })
+        });
+
+        const loginData = await loginRes.json();
+        if (!loginData.ok) return showSignupError('Failed to complete login.');
+
+        window.location.replace(`/Landing/Onboarding?orgId=${data.orgId}`);
+      }
+
+      if (btnContinue) {
+        btnContinue.addEventListener('click', function () {
+          submitSignup();
+        });
+      }
+
+      render();
+    })();
+</script>

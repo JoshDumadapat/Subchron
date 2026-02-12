@@ -1,0 +1,59 @@
+﻿@* Partial: TOTP Entry *@
+<div id="totpEntry">
+    <div class="text-center">
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Two-factor verification</h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Enter the 6-digit code from your authenticator app.
+        </p>
+    </div>
+    <form class="mt-6 space-y-5" onsubmit="return verifyTotp(event)">
+        <div>
+            <label for="totp" class="block text-sm font-medium text-slate-700 dark:text-slate-200">
+                Verification code
+            </label>
+            <input id="totp" name="totp" inputmode="numeric" autocomplete="one-time-code"
+                   maxlength="6" placeholder="123456" required
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)"
+                   class="mt-2 w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-center text-lg tracking-widest
+                          text-slate-900 transition-colors outline-none
+                          focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500
+                          dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100
+                          dark:focus:border-subgreen-400 dark:focus:ring-subgreen-400" />
+        </div>
+
+        <button type="submit"
+                class="block w-full rounded-lg bg-gradient-to-r from-subgreen-500 to-subgreen-600 py-3.5
+                       text-center text-sm font-semibold text-white shadow-md transition
+                       hover:from-subgreen-600 hover:to-subgreen-700
+                       focus:ring-2 focus:ring-subgreen-500 focus:ring-offset-2 focus:outline-none
+                       dark:focus:ring-subgreen-400 dark:focus:ring-offset-slate-900">
+            Verify &amp; continue
+        </button>
+
+        <!-- Error Message -->
+        <div id="totpError" class="hidden bg-red-50 px-4 py-3 rounded-md flex items-center border border-red-200">
+            <svg viewBox="0 0 24 24" class="text-red-600 w-4 h-4 mr-2.5 flex-shrink-0">
+                <path fill="currentColor"
+                      d="M11.983,0a12.206,12.206,0,0,0-8.51,3.653A11.8,11.8,0,0,0,0,12.207,11.779,11.779,0,0,0,11.8,24h.214A12.111,12.111,0,0,0,24,11.791h0A11.766,11.766,0,0,0,11.983,0ZM10.5,16.542a1.476,1.476,0,0,1,1.449-1.53h.027a1.527,1.527,0,0,1,1.523,1.47,1.475,1.475,0,0,1-1.449,1.53h-.027A1.529,1.529,0,0,1,10.5,16.542ZM11,12.5v-6a1,1,0,0,1,2,0v6a1,1,0,1,1-2,0Z">
+                </path>
+            </svg>
+            <span class="text-red-700 text-xs" id="totpErrorText"></span>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+            <button type="button"
+                    onclick="backToLogin()"
+                    class="font-medium text-slate-600 hover:text-slate-900
+                           dark:text-slate-300 dark:hover:text-white">
+                Back
+            </button>
+
+            <button type="button"
+                    onclick="openRecovery()"
+                    class="font-medium text-subgreen-600 hover:text-subgreen-700
+                           dark:text-subgreen-400 dark:hover:text-subgreen-300">
+                Can’t access your authenticator?
+            </button>
+        </div>
+    </form>
+</div>

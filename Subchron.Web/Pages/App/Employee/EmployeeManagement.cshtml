@@ -1,0 +1,670 @@
+﻿@page
+@{
+    ViewData["Title"] = "Employee Management";
+    Layout = "/Pages/App/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mx-auto max-w-7xl space-y-6 px-4 py-10">
+
+    <!-- Header Card -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <nav class="mb-2 flex" aria-label="Breadcrumb">
+                    <ol class="flex items-center space-x-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-subgreen-600 dark:hover:text-subgreen-400">Admin</a></li>
+                        <li>
+                            <svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </li>
+                        <li class="text-subgreen-600 dark:text-subgreen-400">Team</li>
+                    </ol>
+                </nav>
+
+                <h1 class="text-2xl font-bold text-gray-900 md:text-3xl dark:text-white">Employee Management</h1>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    Manage employees, roles, and access. Apply filters and export records.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" class="btn-outline" title="Bulk Actions" onclick="openBulkModal()">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 6H7a2 2 0 01-2-2V4a2 2 0 012-2h7l5 5v13a2 2 0 01-2 2z" />
+                    </svg>
+                    Bulk
+                </button>
+
+                <button type="button" class="btn-outline" title="Import CSV">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M8 12l4-4 4 4M12 8v8" />
+                    </svg>
+                    Import
+                </button>
+
+                <button type="button" onclick="openEmpModal()" class="btn-primary">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add Employee
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="text-sm font-bold text-gray-900 dark:text-white">Search & Filters</h2>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Refine the directory by role, plan, and status.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" class="btn-outline btn-sm" onclick="resetFilters()">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Reset
+                </button>
+
+                <button type="button" class="btn-primary btn-sm" onclick="applyFilters()">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-1.447.894l-4-2A1 1 0 018 17V13.414L3.293 6.707A1 1 0 013 6V4z" />
+                    </svg>
+                    Apply
+                </button>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+                <div class="space-y-2">
+                    <label class="form-label-mini" for="roleFilter">Role</label>
+                    <select id="roleFilter" class="form-select">
+                        <option>All Roles</option>
+                        <option>Admin</option>
+                        <option>HR</option>
+                        <option>Manager</option>
+                        <option>Employee</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="form-label-mini" for="planFilter">Plan</label>
+                    <select id="planFilter" class="form-select">
+                        <option>All Plans</option>
+                        <option>Enterprise</option>
+                        <option>Team</option>
+                        <option>Basic</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="form-label-mini" for="statusFilter">Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option>Any Status</option>
+                        <option>Active</option>
+                        <option>Inactive</option>
+                        <option>Pending</option>
+                        <option>Archived</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="form-label-mini" for="searchFilter">Search</label>
+                    <div class="relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                            <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input id="searchFilter" type="text" class="form-input pl-10" placeholder="Name or email..." />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card (use YOUR provided table layout + actions; Delete -> Archive) -->
+    <div class="card">
+        <div class="flex flex-col gap-3 border-b border-gray-100 p-6 md:flex-row md:items-center md:justify-between dark:border-gray-700/60">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Show</span>
+                <select class="form-select w-24 !py-2">
+                    <option>10</option>
+                    <option>25</option>
+                    <option>50</option>
+                </select>
+                <span class="hidden text-sm text-gray-400 md:inline">per page</span>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button type="button" class="btn-outline">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 7H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Export
+                </button>
+
+                <button type="button" class="btn-primary">
+                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    Columns
+                </button>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white dark:bg-gray-800">
+                <thead class="bg-gray-50 whitespace-nowrap dark:bg-gray-700/40">
+                    <tr>
+                        <th class="w-8 pl-4">
+                            <input id="checkAll" type="checkbox" class="peer hidden" onchange="toggleAll(this)" />
+                            <label for="checkAll"
+                                   class="relative flex h-5 w-5 cursor-pointer items-center justify-center overflow-hidden rounded border border-gray-400 bg-subgreen-500 p-0.5 before:absolute before:block before:h-full before:w-full before:bg-white dark:border-gray-600 peer-checked:before:hidden dark:before:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-full fill-white" viewBox="0 0 520 520">
+                                    <path d="M79.423 240.755a47.529 47.529 0 0 0-36.737 77.522l120.73 147.894a43.136 43.136 0 0 0 36.066 16.009c14.654-.787 27.884-8.626 36.319-21.515L486.588 56.773a6.13 6.13 0 0 1 .128-.2c2.353-3.613 1.59-10.773-3.267-15.271a13.321 13.321 0 0 0-19.362 1.343q-.135.166-.278.327L210.887 328.736a10.961 10.961 0 0 1-15.585.843l-83.94-76.386a47.319 47.319 0 0 0-31.939-12.438z" />
+                                </svg>
+                            </label>
+                        </th>
+
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Full Name</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Email</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Role</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Status</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Joined date</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-slate-600 dark:text-gray-200">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-200 whitespace-nowrap dark:divide-gray-700">
+                    <!-- SAMPLE ROWS (replace with your model loop) -->
+                    <tr class="transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/25">
+                        <td class="w-8 pl-4">
+                            <input id="row1" type="checkbox" class="peer row-check hidden" />
+                            <label for="row1"
+                                   class="relative flex h-5 w-5 cursor-pointer items-center justify-center overflow-hidden rounded border border-gray-400 bg-subgreen-500 p-0.5 before:absolute before:block before:h-full before:w-full before:bg-white dark:border-gray-600 peer-checked:before:hidden dark:before:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-full fill-white" viewBox="0 0 520 520">
+                                    <path d="M79.423 240.755a47.529 47.529 0 0 0-36.737 77.522l120.73 147.894a43.136 43.136 0 0 0 36.066 16.009c14.654-.787 27.884-8.626 36.319-21.515L486.588 56.773a6.13 6.13 0 0 1 .128-.2c2.353-3.613 1.59-10.773-3.267-15.271a13.321 13.321 0 0 0-19.362 1.343q-.135.166-.278.327L210.887 328.736a10.961 10.961 0 0 1-15.585.843l-83.94-76.386a47.319 47.319 0 0 0-31.939-12.438z" />
+                                </svg>
+                            </label>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white">
+                            <div class="flex w-max cursor-pointer items-center">
+                                <img src="https://readymadeui.com/team-1.webp" alt="team-1" class="h-9 w-9 shrink-0 rounded-full" />
+                                <div class="ml-3">
+                                    <p class="leading-tight">Tim Jones</p>
+                                    <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Employee ID: EMP-0001</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">
+                            <a href="mailto:timj1456@gmail.com" class="underline decoration-gray-300 hover:decoration-subgreen-500">
+                                timj1456@gmail.com
+                            </a>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">Product Owner</td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">
+                            <span class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2 py-1 dark:border-gray-600 dark:bg-gray-800">
+                                <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                                Active
+                            </span>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">04 April 2025, 8:20 pm</td>
+
+                        <td class="flex flex-wrap gap-2 px-4 py-3 text-sm font-medium">
+                            <button type="button" class="table-action table-action-edit" onclick="openEmpModal('Tim Jones')">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="inline h-4 w-4 fill-current" viewBox="0 0 64 64">
+                                    <path d="M11.105 43.597a2 2 0 0 1-1.414-3.414L40.945 8.929a2 2 0 1 1 2.828 2.828L12.519 43.011c-.39.39-.902.586-1.414.586z" />
+                                    <path d="M8.017 58a2 2 0 0 1-1.957-2.42l3.09-14.403a2 2 0 1 1 3.911.839l-3.09 14.403A2 2 0 0 1 8.017 58z" />
+                                    <path d="M22.418 54.91a2 2 0 0 1-1.414-3.414l31.254-31.253a2 2 0 1 1 2.828 2.828L23.833 54.324a1.994 1.994 0 0 1-1.415.586z" />
+                                    <path d="M8.013 58a2.001 2.001 0 0 1-.418-3.956l14.403-3.09a2 2 0 0 1 .839 3.911l-14.403 3.09a1.958 1.958 0 0 1-.421.045z" />
+                                </svg>
+                                Edit
+                            </button>
+
+                            <button type="button" class="table-action table-action-archive"
+                                    onclick="openArchiveModal('EMP-0001','Tim Jones')">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="inline h-4 w-4 fill-current" viewBox="0 0 512 512">
+                                    <path d="M128 80h256c17.673 0 32-14.327 32-32s-14.327-32-32-32H128c-17.673 0-32 14.327-32 32s14.327 32 32 32z" />
+                                    <path d="M64 128v304c0 44.183 35.817 80 80 80h224c44.183 0 80-35.817 80-80V128H64zm256 184H192c-8.837 0-16-7.163-16-16s7.163-16 16-16h128c8.837 0 16 7.163 16 16s-7.163 16-16 16z" />
+                                </svg>
+                                Archive
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr class="transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/25">
+                        <td class="w-8 pl-4">
+                            <input id="row2" type="checkbox" class="peer row-check hidden" />
+                            <label for="row2"
+                                   class="relative flex h-5 w-5 cursor-pointer items-center justify-center overflow-hidden rounded border border-gray-400 bg-subgreen-500 p-0.5 before:absolute before:block before:h-full before:w-full before:bg-white dark:border-gray-600 peer-checked:before:hidden dark:before:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-full fill-white" viewBox="0 0 520 520">
+                                    <path d="M79.423 240.755a47.529 47.529 0 0 0-36.737 77.522l120.73 147.894a43.136 43.136 0 0 0 36.066 16.009c14.654-.787 27.884-8.626 36.319-21.515L486.588 56.773a6.13 6.13 0 0 1 .128-.2c2.353-3.613 1.59-10.773-3.267-15.271a13.321 13.321 0 0 0-19.362 1.343q-.135.166-.278.327L210.887 328.736a10.961 10.961 0 0 1-15.585.843l-83.94-76.386a47.319 47.319 0 0 0-31.939-12.438z" />
+                                </svg>
+                            </label>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white">
+                            <div class="flex w-max cursor-pointer items-center">
+                                <img src="https://readymadeui.com/team-3.webp" alt="team-3" class="h-9 w-9 shrink-0 rounded-full" />
+                                <div class="ml-3">
+                                    <p class="leading-tight">Ava Thompson</p>
+                                    <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Employee ID: EMP-0002</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">
+                            <a href="mailto:ava.thompson@email.com" class="underline decoration-gray-300 hover:decoration-subgreen-500">
+                                ava.thompson@email.com
+                            </a>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">QA Engineer</td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">
+                            <span class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2 py-1 dark:border-gray-600 dark:bg-gray-800">
+                                <span class="h-2 w-2 rounded-full bg-rose-600"></span>
+                                Inactive
+                            </span>
+                        </td>
+
+                        <td class="px-4 py-3 text-sm font-medium text-slate-600 dark:text-gray-200">01 April 2025, 9:00 am</td>
+
+                        <td class="flex flex-wrap gap-2 px-4 py-3 text-sm font-medium">
+                            <button type="button" class="table-action table-action-edit" onclick="openEmpModal('Ava Thompson')">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="inline h-4 w-4 fill-current" viewBox="0 0 64 64">
+                                    <path d="M11.105 43.597a2 2 0 0 1-1.414-3.414L40.945 8.929a2 2 0 1 1 2.828 2.828L12.519 43.011c-.39.39-.902.586-1.414.586z" />
+                                    <path d="M8.017 58a2 2 0 0 1-1.957-2.42l3.09-14.403a2 2 0 1 1 3.911.839l-3.09 14.403A2 2 0 0 1 8.017 58z" />
+                                </svg>
+                                Edit
+                            </button>
+
+                            <button type="button" class="table-action table-action-archive"
+                                    onclick="openArchiveModal('EMP-0002','Ava Thompson')">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="inline h-4 w-4 fill-current" viewBox="0 0 512 512">
+                                    <path d="M128 80h256c17.673 0 32-14.327 32-32s-14.327-32-32-32H128c-17.673 0-32 14.327-32 32s14.327 32 32 32z" />
+                                    <path d="M64 128v304c0 44.183 35.817 80 80 80h224c44.183 0 80-35.817 80-80V128H64zm256 184H192c-8.837 0-16-7.163-16-16s7.163-16 16-16h128c8.837 0 16 7.163 16 16s-7.163 16-16 16z" />
+                                </svg>
+                                Archive
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination (your layout, improved spacing + dark) -->
+            <div class="items-center gap-4 border-t border-gray-100 bg-gray-50/50 px-6 py-5 md:flex dark:border-gray-700 dark:bg-gray-900/25">
+                <p class="flex-1 text-sm text-slate-600 dark:text-gray-300">Showing 1 to 10 of 100 entries</p>
+
+                <div class="flex items-center max-md:mt-4">
+                    <p class="text-sm text-slate-600 dark:text-gray-300">Display</p>
+                    <select class="mx-3 h-9 rounded-lg border border-gray-300 bg-white px-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-subgreen-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                        <option>10</option>
+                        <option>20</option>
+                        <option>50</option>
+                        <option>100</option>
+                    </select>
+
+                    <ul class="flex justify-center space-x-2">
+                        <li class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 fill-gray-400" viewBox="0 0 55.753 55.753">
+                                <path d="M12.745 23.915c.283-.282.59-.52.913-.727L35.266 1.581a5.4 5.4 0 0 1 7.637 7.638L24.294 27.828l18.705 18.706a5.4 5.4 0 0 1-7.636 7.637L13.658 32.464a5.367 5.367 0 0 1-.913-.727 5.367 5.367 0 0 1-1.572-3.911 5.369 5.369 0 0 1 1.572-3.911z" />
+                            </svg>
+                        </li>
+                        <li class="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-subgreen-500 bg-subgreen-500 px-[13px] text-sm font-semibold text-white">
+                            1
+                        </li>
+                        <li class="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white px-[13px] text-sm font-semibold text-slate-900 hover:border-subgreen-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                            2
+                        </li>
+                        <li class="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white px-[13px] text-sm font-semibold text-slate-900 hover:border-subgreen-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                            3
+                        </li>
+                        <li class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-subgreen-500 dark:border-gray-600 dark:bg-gray-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 rotate-180 fill-gray-400" viewBox="0 0 55.753 55.753">
+                                <path d="M12.745 23.915c.283-.282.59-.52.913-.727L35.266 1.581a5.4 5.4 0 0 1 7.637 7.638L24.294 27.828l18.705 18.706a5.4 5.4 0 0 1-7.636 7.637L13.658 32.464a5.367 5.367 0 0 1-.913-.727 5.367 5.367 0 0 1-1.572-3.911 5.369 5.369 0 0 1 1.572-3.911z" />
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Employee Modal (kept, improved inputs + button colors) -->
+<div id="empModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm" onclick="closeEmpModal()"></div>
+
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800">
+
+                <div class="flex items-start justify-between gap-4 border-b border-gray-100 p-6 dark:border-gray-700">
+                    <div>
+                        <h3 id="empModalTitle" class="text-lg font-bold text-gray-900 dark:text-white">Add Employee</h3>
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Create a new record and assign role/access.</p>
+                    </div>
+                    <button onclick="closeEmpModal()" class="icon-btn" title="Close">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-6 p-6">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div class="md:col-span-2">
+                            <label class="form-label" for="empName">Full Name</label>
+                            <input id="empName" type="text" class="form-input form-input-lg" placeholder="Juan Dela Cruz" />
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="form-label" for="empEmail">Email</label>
+                            <input id="empEmail" type="email" class="form-input form-input-lg" placeholder="juan@company.com" />
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="empRole">Role</label>
+                            <select id="empRole" class="form-select form-input-lg">
+                                <option>Admin</option>
+                                <option>HR</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="empStatus">Status</label>
+                            <select id="empStatus" class="form-select form-input-lg">
+                                <option>Active</option>
+                                <option>Pending</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/30">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-0.5 rounded-lg bg-subgreen-50 p-2 text-subgreen-700 dark:bg-subgreen-900/30 dark:text-subgreen-300">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 1.657-1.343 3-3 3S6 12.657 6 11s1.343-3 3-3 3 1.343 3 3z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11c0 4.418-7 10-7 10S5 15.418 5 11a7 7 0 1114 0z" />
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">Tip</p>
+                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                    Use <span class="font-semibold">Pending</span> if the employee still needs to verify email or complete onboarding.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/50 p-6 dark:border-gray-700 dark:bg-gray-900/30">
+                    <button type="button" onclick="closeEmpModal()" class="btn-outline">Cancel</button>
+                    <button type="button" class="btn-primary">
+                        <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Save Employee
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Archive Confirmation Modal (REQUIRED) -->
+<div id="archiveModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm" onclick="closeArchiveModal()"></div>
+
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800">
+                <div class="flex items-start justify-between gap-4 border-b border-gray-100 p-6 dark:border-gray-700">
+                    <div class="flex items-start gap-3">
+                        <div class="mt-0.5 rounded-xl bg-amber-50 p-2.5 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 20h14.76a2 2 0 001.73-3.32l-7.4-12.82a2 2 0 00-3.42 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Archive employee?</h3>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                This will remove access and hide the employee from active lists. You can restore later.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="closeArchiveModal()" class="icon-btn" title="Close">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-4 p-6">
+                    <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/30">
+                        <div class="text-xs font-extrabold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">Selected</div>
+                        <div class="mt-2 flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <div id="archiveEmpName" class="truncate text-sm font-semibold text-gray-900 dark:text-white">—</div>
+                                <div id="archiveEmpId" class="truncate text-xs text-gray-500 dark:text-gray-400">—</div>
+                            </div>
+                            <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 font-extrabold tracking-wider text-[10px] text-amber-800 uppercase ring-1 ring-amber-500/20 ring-inset dark:bg-amber-500/15 dark:text-amber-300">
+                                Archive
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <input id="archiveConfirmCheck" type="checkbox"
+                               class="mt-1 h-4 w-4 rounded border-gray-300 text-subgreen-600 focus:ring-subgreen-500 dark:border-gray-600 dark:bg-gray-800" />
+                        <label for="archiveConfirmCheck" class="text-sm text-gray-700 dark:text-gray-200">
+                            I understand this employee will be archived and access will be revoked.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/50 p-6 dark:border-gray-700 dark:bg-gray-900/30">
+                    <button type="button" onclick="closeArchiveModal()" class="btn-outline">Cancel</button>
+                    <button id="archiveConfirmBtn" type="button" class="btn-primary pointer-events-none opacity-50" onclick="confirmArchive()">
+                        Archive Employee
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Modal (optional placeholder; wire it later) -->
+<div id="bulkModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm" onclick="closeBulkModal()"></div>
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800">
+                <div class="flex items-start justify-between gap-4 border-b border-gray-100 p-6 dark:border-gray-700">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Bulk actions</h3>
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Apply actions to selected employees.</p>
+                    </div>
+                    <button onclick="closeBulkModal()" class="icon-btn" title="Close">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-4 p-6">
+                    <button type="button" class="btn-primary w-full" onclick="bulkArchive()">
+                        Archive selected
+                    </button>
+                    <button type="button" class="btn-outline w-full" onclick="closeBulkModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // --- Add/Edit modal ---
+        function openEmpModal(name) {
+            document.getElementById('empModalTitle').textContent = name ? `Edit Employee` : `Add Employee`;
+            document.getElementById('empModal').classList.remove('hidden');
+        }
+        function closeEmpModal() { document.getElementById('empModal').classList.add('hidden'); }
+
+        // --- Archive modal ---
+        let _archiveEmpId = null;
+        function openArchiveModal(empId, empName) {
+            _archiveEmpId = empId;
+            document.getElementById('archiveEmpName').textContent = empName || '—';
+            document.getElementById('archiveEmpId').textContent = empId ? `Employee ID: ${empId}` : '—';
+
+            const chk = document.getElementById('archiveConfirmCheck');
+            chk.checked = false;
+            syncArchiveButton();
+
+            document.getElementById('archiveModal').classList.remove('hidden');
+        }
+        function closeArchiveModal() {
+            document.getElementById('archiveModal').classList.add('hidden');
+            _archiveEmpId = null;
+        }
+
+        function syncArchiveButton() {
+            const chk = document.getElementById('archiveConfirmCheck');
+            const btn = document.getElementById('archiveConfirmBtn');
+            if (chk.checked) {
+                btn.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-50', 'pointer-events-none');
+            }
+        }
+        document.addEventListener('change', function (e) {
+            if (e.target && e.target.id === 'archiveConfirmCheck') syncArchiveButton();
+        });
+
+        function confirmArchive() {
+            // TODO: call your endpoint / post form
+            // fetch(`/Admin/Employees/Archive?id=${encodeURIComponent(_archiveEmpId)}`, { method: 'POST' })
+
+            closeArchiveModal();
+        }
+
+        // --- Bulk ---
+        function openBulkModal() { document.getElementById('bulkModal').classList.remove('hidden'); }
+        function closeBulkModal() { document.getElementById('bulkModal').classList.add('hidden'); }
+
+        function toggleAll(master) {
+            document.querySelectorAll('.row-check').forEach(cb => cb.checked = master.checked);
+        }
+        function bulkArchive() {
+            const selected = Array.from(document.querySelectorAll('.row-check')).filter(x => x.checked);
+            if (selected.length === 0) return;
+
+            // Optional: show archive modal for bulk with summary; for now, simple confirm
+            const ok = confirm(`Archive ${selected.length} employee(s)?`);
+            if (!ok) return;
+
+            // TODO: post bulk archive
+            closeBulkModal();
+        }
+
+        // --- Filters placeholders ---
+        function resetFilters() {
+            document.getElementById('roleFilter').selectedIndex = 0;
+            document.getElementById('planFilter').selectedIndex = 0;
+            document.getElementById('statusFilter').selectedIndex = 0;
+            document.getElementById('searchFilter').value = '';
+        }
+        function applyFilters() {
+            // TODO: query string submit / AJAX
+        }
+    </script>
+}
+
+<style>
+    /* Tailwind config note:
+           In your layout, add:
+           tailwind.config = { theme: { extend: { colors: { subgreen: '#16a34a' } } } }
+        */
+
+    /* === Dashboard-consistent component primitives === */
+    .card {
+        @@apply overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800;
+    }
+
+    .card-header {
+        @@apply flex flex-col gap-3 border-b border-gray-100 bg-gray-50/40 p-6 dark:border-gray-700/60 dark:bg-gray-700/10 md:flex-row md:items-center md:justify-between;
+    }
+
+    /* --- Form (copied “layout intent”: more padding, neutral bg, soft border, strong focus ring) --- */
+    .form-label {
+        @@apply mb-2.5 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400;
+    }
+
+    .form-label-mini {
+        @@apply ml-1 block text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400;
+    }
+
+    .form-input,
+    .form-select {
+        @@apply block w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 shadow-sm transition placeholder:text-gray-400 focus:border-subgreen-500 focus:ring-2 focus:ring-subgreen-500 dark:border-gray-600 dark:bg-gray-900/30 dark:text-white dark:placeholder:text-gray-500;
+    }
+
+    /* size variants */
+    .form-input-lg {
+        @@apply text-base px-3.5 py-3;
+    }
+
+    /* --- Buttons (PRIMARY = subgreen box, rounded edge) --- */
+    .btn-primary {
+        @@apply inline-flex items-center justify-center rounded-xl bg-subgreen-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-subgreen-600 focus:outline-none focus:ring-2 focus:ring-subgreen-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+    }
+
+        .btn-primary.btn-sm {
+            @@apply px-3 py-2 text-xs rounded-lg;
+        }
+
+    .btn-outline {
+        @@apply inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-subgreen-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700/40 dark:focus:ring-offset-gray-900;
+    }
+
+        .btn-outline.btn-sm {
+            @@apply px-3 py-2 text-xs rounded-lg;
+        }
+
+    .icon-btn {
+        @@apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-sm transition hover:bg-gray-50 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-subgreen-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/40 dark:focus:ring-offset-gray-900;
+    }
+
+    /* table action buttons (Edit + Archive) */
+    .table-action {
+        @@apply inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-1.5 cursor-pointer select-none shadow-sm transition hover:shadow dark:border-gray-700;
+    }
+
+    .table-action-edit {
+        @@apply text-subgreen-700 bg-subgreen-50 hover:bg-subgreen-100 dark:text-subgreen-300 dark:bg-subgreen-900/25 dark:hover:bg-subgreen-900/35;
+    }
+
+    .table-action-archive {
+        @@apply text-rose-700 bg-rose-50 hover:bg-rose-100 dark:text-rose-300 dark:bg-rose-900/20 dark:hover:bg-rose-900/30;
+    }
+</style>
